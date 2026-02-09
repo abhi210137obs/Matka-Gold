@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.live.hrgroup_onlinematkaapp.ui.home.HomeFragment"
+        android:label="@string/app_name1"
+        tools:layout="@layout/fragment_home" />
+
+        <fragment
+            android:id="@+id/ic_profile"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.ProfileFragment"
+            android:label="Profile"
+            tools:layout="@layout/fragment_profile" />
+
+        <fragment
+            android:id="@+id/nav_addFund"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.AddFundFragment"
+            android:label="Add Points"
+            tools:layout="@layout/fragment_add_fund" />
+
+        <fragment
+            android:id="@+id/nav_withDrawFund"
+            android:label="Withdraw"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.WithdrawFundFragment"
+            tools:layout="@layout/fragment_withdraw_fund" />
+
+        <fragment
+            android:id="@+id/nav_gameRate"
+            android:label="Game Rate"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.GameRateFragment"
+            tools:layout="@layout/fragment_game_rate" />
+
+
+
+        <fragment
+            android:id="@+id/nav_statement"
+            android:label="Wallet Statement"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.WalletFragment"
+            tools:layout="@layout/fragment_wallet" />
+
+        <fragment
+            android:id="@+id/nav_bidHistory"
+            android:label="Bid History"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.BidHistoryFragment"
+            tools:layout="@layout/fragment_bid_history" />
+
+        <fragment
+            android:id="@+id/nav_WinHistory"
+            android:label="Win History"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.WinHistoryFragment"
+            tools:layout="@layout/fragment_win_history" />
+        <fragment
+            android:id="@+id/nav_logout"
+            android:name="com.live.hrgroup_onlinematkaapp.ui.LogoutFragment"
+            android:label="fragment_logout"
+            tools:layout="@layout/fragment_logout" />
+
+
+
+
+
+
+
+
+</navigation>

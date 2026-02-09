@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="fragmenthome"
+            type="com.live.hrgroup_onlinematkaapp.fragmentviewmodel.FragmentHomeViewModel" />
+
+    </data>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black"
+        >
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:context=".ui.home.HomeFragment">
+
+
+
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewpager"
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:orientation="horizontal"
+                android:scrollIndicators="bottom"
+                android:adapter="@{fragmenthome.viewpageradapter}"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/marqueeText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/theme_text"
+                android:ellipsize="marquee"
+                android:focusableInTouchMode="true"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:text="@string/welcome_to_india_s_trusted_fast_withdrawal_matka_booking_app"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/viewpager" />
+
+            <LinearLayout
+                android:id="@+id/box1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/marqueeText">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/whatsapp"
+                    style="@style/homebutton"
+                    android:drawableStart="@drawable/whatsappvector"
+                    android:onClick="@{(view) -> fragmenthome.hwhatsapp(view)}"
+                    android:paddingStart="10dp"
+                    android:text="WHATSAPP"
+
+                    />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/call"
+                    style="@style/homebutton"
+                    android:drawableStart="@drawable/telephone"
+                    android:onClick="@{(view) -> fragmenthome.hcall(view)}"
+                    android:paddingStart="10dp"
+                    android:text="CUSTOMER CARE" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tohide"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:visibility="@{fragmenthome.toHide ? android.view.View.VISIBLE : android.view.View.GONE}"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/box1">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/withdraw"
+                    style="@style/homebutton"
+                    android:drawableStart="@drawable/owithdraw"
+                    android:paddingStart="10dp"
+                    android:onClick="@{(view) -> fragmenthome.hwithdraw(view)}"
+                    android:text="WITHDRAWAL" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/add"
+                    style="@style/homebutton"
+                    android:drawableStart="@drawable/addv"
+                    android:paddingStart="10dp"
+                    android:onClick="@{(view) -> fragmenthome.hadd(view)}"
+                    android:text="ADD POINT" />
+            </LinearLayout>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/RC_bat"
+                android:layout_width="match_parent"
+                android:layout_height="450dp"
+                android:layout_margin="5dp"
+                tools:itemCount="4"
+                android:scrollbars="vertical"
+                android:adapter="@{fragmenthome.gameData}"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tohide"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:listitem="@layout/bet_item" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</layout>

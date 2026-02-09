@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="addFund"
+            type="com.live.hrgroup_onlinematkaapp.fragmentviewmodel.AddFundViewModal" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:background="@color/black"
+        android:layout_height="match_parent"
+        tools:context=".ui.AddFundFragment">
+
+        <TextView
+            android:id="@+id/text1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_width="match_parent"
+            android:textStyle="bold"
+            android:layout_height="wrap_content"
+            android:text="Points"
+            android:textColor="@color/theme_text"
+            android:textAlignment="textStart"
+            android:layout_margin="12dp"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+        <EditText
+            android:id="@+id/editTextPoint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:background="@drawable/back"
+            android:textAlignment="textStart"
+            android:hint="Enter Points Amount"
+            android:textColorHint="@color/theme_text"
+            android:textColor="@color/theme_text"
+            android:padding="10dp"
+            android:text="@={addFund.amount}"
+            android:layout_margin="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/text1"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+        <Button
+            app:layout_constraintTop_toBottomOf="@+id/editTextPoint"
+            android:id="@+id/btnSignUp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="10dp"
+            android:text="Add Points"
+            android:onClick="@{(view) ->addFund.clickAdd(view)}"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginEnd="10dp"
+            android:backgroundTint="@color/theme_text"
+            android:textColor="@color/white" />
+
+
+        <TextView
+            android:id="@+id/text2"
+            app:layout_constraintTop_toBottomOf="@id/btnSignUp"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_width="wrap_content"
+            android:textStyle="bold"
+            android:layout_height="wrap_content"
+            android:textColor="@color/theme_text"
+            android:text="Select Points Amount"
+            android:layout_margin="12dp" />
+
+        <LinearLayout
+            android:id="@+id/ll3"
+            app:layout_constraintTop_toBottomOf="@+id/text2"
+            android:layout_width="match_parent"
+            android:layout_marginTop="5dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/text500"
+                style="@style/addfundButton"
+                android:text="500"
+                android:onClick="@{(view) -> addFund.fiveHundred(view)}"
+               />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/text1000"
+                style="@style/addfundButton"
+                android:text="1000"
+                android:onClick="@{(view) -> addFund.oneK(view)}"
+                />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/text2000"
+                style="@style/addfundButton"
+                android:onClick="@{(view) -> addFund.twoK(view)}"
+                android:text="2000"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll4"
+            app:layout_constraintTop_toBottomOf="@+id/ll3"
+            android:layout_width="match_parent"
+            android:weightSum="2"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/text5000"
+                style="@style/addfundButton"
+                android:text="5000"
+                android:onClick="@{(view) -> addFund.fiveK(view)}"
+                />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/text10000"
+                style="@style/addfundButton"
+                android:onClick="@{(view) -> addFund.tenK(view)}"
+                android:text="10000"
+                />
+        </LinearLayout>
+
+
+        <TextView
+            app:layout_constraintTop_toBottomOf="@id/ll4"
+            android:layout_width="match_parent"
+            android:textAlignment="center"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#BCAF9F"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_height="wrap_content"
+            android:text="Our Official Payment Partners" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

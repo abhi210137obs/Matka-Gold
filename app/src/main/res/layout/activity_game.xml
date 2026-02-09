@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:background="@color/black"
+        android:layout_height="match_parent"
+        tools:context=".ui.home.GameActivity">
+
+
+        <ImageView
+            android:id="@+id/singlejodi"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="30dp"
+            android:src="@drawable/singledigit"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/jodi_digit"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <ImageView
+            android:id="@+id/jodi_digit"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="30dp"
+            android:src="@drawable/jodi_digit"
+            app:layout_constraintStart_toEndOf="@id/singlejodi"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/single_panna"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="30dp"
+            android:src="@drawable/single_panna"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/double_Panna"
+            app:layout_constraintTop_toBottomOf="@id/singlejodi" />
+
+
+        <ImageView
+            android:id="@+id/double_Panna"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="30dp"
+            android:src="@drawable/ddd"
+            app:layout_constraintStart_toEndOf="@id/single_panna"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/jodi_digit" />
+
+        <ImageView
+            android:id="@+id/triple_panna"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="30dp"
+            android:src="@drawable/new_triple"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/halfsangam"
+            app:layout_constraintTop_toBottomOf="@id/single_panna" />
+
+
+        <ImageView
+            android:id="@+id/halfsangam"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="30dp"
+            android:src="@drawable/newhalf"
+            app:layout_constraintStart_toEndOf="@id/triple_panna"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/double_Panna" />
+
+
+        <ImageView
+            android:id="@+id/full_sangam"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="30dp"
+            android:src="@drawable/newfull"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/triple_panna" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

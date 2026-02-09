@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="txt">#f1f5f4</color>
+    <color name="theme_text">#f49929</color>
+    <color name="orange">#CD7230</color>
+    <color name="textScreen"> #df36e4</color>
+    <color name="my_light_primary">#FF000000</color>
+    <color name="red">#E40A05</color>
+    <color name="green">#00FA0B</color>
+    <color name="transparent">#00FFFFFF</color>
+<!--    <color name="Grey">#ADB0B2</color>-->
+    <color name="Grey">#0E82D0</color>
+    <color name="purple">#6C0ED0</color>
+
+
+
+
+</resources>

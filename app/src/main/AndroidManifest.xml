@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Base.Theme.HRGROUPONLINEMATKAAPP"
+        tools:targetApi="33">
+        <activity
+            android:name=".ResultActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Bid.FullSangam"
+            android:exported="false" />
+        <activity android:name=".Payment.EasyUPIPayment1"
+            android:exported="false"/>
+        <activity
+            android:name=".Bid.HalfSangam"
+            android:exported="false" />
+        <activity
+            android:name=".Bid.TriplePanna"
+            android:exported="false" />
+        <activity
+            android:name=".Bid.DoublePanna"
+            android:exported="false" />
+        <activity
+            android:name=".Bid.SinglePanna"
+            android:exported="false" />
+        <activity
+            android:name=".Bid.JodiDigit"
+            android:exported="false" />
+        <activity
+            android:name=".Bid.SingleDigit"
+            android:exported="false" />
+        <activity
+            android:name=".Payment.UPI"
+            android:exported="false" />
+        <activity
+            android:name=".Payment.BankDetails"
+            android:exported="false" />
+        <activity
+            android:name=".Payment.EasyUPIPayment"
+            android:exported="false" />
+        <activity
+            android:name=".ui.home.GameActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ForgotPassword"
+            android:exported="false" />
+        <activity
+            android:name=".HomeScreen"
+            android:exported="false"
+            android:label="@string/title_activity_home_screen"
+            android:theme="@style/Theme.HRGROUPONLINEMATKAAPP.NoActionBar" />
+        <activity
+            android:name=".RegisterScreen"
+            android:exported="false" />
+        <activity
+            android:name=".Loginscreen"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <meta-data
+            android:name="subscription_logging_level"
+            android:value="3"
+            tools:replace="android:value" />
+    </application>
+
+</manifest>

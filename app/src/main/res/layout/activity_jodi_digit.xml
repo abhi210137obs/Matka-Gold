@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="jodiDigit"
+            type="com.live.hrgroup_onlinematkaapp.bidviewmodel.JodiViewmodel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black"
+        tools:context=".Bid.JodiDigit">
+
+        <TextView
+            android:id="@+id/single"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/theme_text"
+            android:padding="10dp"
+            android:paddingStart="20dp"
+            android:text="Jodi Digit"
+            android:textColor="#F6F6F6"
+            android:textSize="18sp"
+            android:textStyle="bold"
+
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="RtlSymmetry" />
+
+        <TextView
+            android:id="@+id/chose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:text="@string/choose_date"
+            android:textColor="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/single" />
+
+        <TextView
+            android:id="@+id/datel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/back"
+            android:padding="10dp"
+            android:text="@={jodiDigit.date}"
+            android:textColor="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/chose" />
+
+
+        <TextView
+            android:id="@+id/digi1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:text="Enter Digit"
+            android:textColor="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/datel" />
+
+        <EditText
+            android:id="@+id/digi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/back"
+            android:hint="Enter Digit"
+            android:inputType="number"
+            android:maxLength="2"
+            android:text="@={jodiDigit.digit}"
+            android:minHeight="48dp"
+            android:padding="10dp"
+            android:textColor="@color/theme_text"
+            android:textColorHint="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/digi1" />
+
+        <TextView
+            android:id="@+id/am"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:text="@string/enter_bid_amount"
+            android:textColor="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/digi" />
+
+        <EditText
+            android:id="@+id/PointAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:autofillHints=""
+            android:background="@drawable/back"
+            android:hint="@string/enter_point_amount"
+            android:inputType="number"
+            android:minHeight="48dp"
+            android:padding="10dp"
+            android:text="@={jodiDigit.amount}"
+            android:textColor="@color/theme_text"
+            android:textColorHint="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/am" />
+
+        <Button
+            android:id="@+id/btnProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:backgroundTint="@color/theme_text"
+            android:gravity="center"
+            android:onClick="@{(view) -> jodiDigit.onProgress(view)}"
+            android:text="@string/proceed"
+            android:enabled="@{jodiDigit.isProgressButtonEnabled}"
+
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/PointAmount" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

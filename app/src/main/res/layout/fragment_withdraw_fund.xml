@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="withdraw"
+            type="com.live.hrgroup_onlinematkaapp.fragmentviewmodel.WithdrawViewModal" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black"
+        tools:context=".ui.WithdrawFundFragment">
+
+        <TextView
+            android:id="@+id/textPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:text="Payment Method"
+            android:textColor="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/bank"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/back"
+            android:src="@drawable/bank"
+            android:layout_margin="15dp"
+            android:onClick="@{(view) -> withdraw.bank(view)}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textPayment" />
+
+        <ImageView
+            android:id="@+id/phonepay"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/back"
+            android:src="@drawable/phonepe"
+            android:layout_margin="15dp"
+            android:onClick="@{(view) -> withdraw.phonePay(view)}"
+
+            app:layout_constraintStart_toEndOf="@id/bank"
+            app:layout_constraintTop_toBottomOf="@+id/textPayment" />
+
+        <ImageView
+            android:id="@+id/googlepay"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/back"
+            android:src="@drawable/google"
+            android:layout_margin="15dp"
+            android:onClick="@{(view) -> withdraw.googlePay(view)}"
+
+            app:layout_constraintStart_toEndOf="@id/phonepay"
+            app:layout_constraintTop_toBottomOf="@+id/textPayment" />
+
+        <ImageView
+            android:id="@+id/pyatm"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/back"
+            android:src="@drawable/paytm"
+            android:layout_margin="15dp"
+            android:onClick="@{(view) -> withdraw.paytm(view)}"
+
+            app:layout_constraintStart_toEndOf="@id/googlepay"
+            app:layout_constraintTop_toBottomOf="@+id/textPayment" />
+
+
+        <TextView
+            android:id="@+id/textWithdraw"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="10dp"
+            android:text="Withdraw Funds"
+            android:textColor="@color/theme_text"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/bank" />
+
+        <Spinner
+            android:id="@+id/spinner"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:backgroundTint="@color/theme_text"
+            android:textColor="@color/theme_text"
+            android:layout_centerInParent="true"
+            android:layout_margin="10dp"
+            android:adapter="@{withdraw.spinnerAdapter}"
+            android:onItemSelected="@{(parent, view, position, id) -> withdraw.onItemSelected(parent, position)}"
+            app:layout_constraintTop_toBottomOf="@id/textWithdraw" />
+
+
+        <EditText
+            android:id="@+id/textEnterAmount"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_margin="15dp"
+            android:background="@drawable/back"
+            android:gravity="center"
+            android:hint="Enter Amount"
+            android:textColor="@color/theme_text"
+            android:textColorHint="@color/theme_text"
+            android:padding="12dp"
+            android:text="@={withdraw.wamount}"
+            android:inputType="number"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/submitBtn"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/spinner" />
+
+
+        <Button
+            android:id="@+id/submitBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_margin="15dp"
+            android:backgroundTint="@color/theme_text"
+            android:text="SUBMIT REQUEST"
+            android:onClick="@{(view) -> withdraw.submit(view)}"
+
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/spinner" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
