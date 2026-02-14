@@ -7,11 +7,11 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat.startActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.cashfree.subscription.coresdk.channel.CFCheckoutResponseCallback
-import com.cashfree.subscription.coresdk.models.CFErrorResponse
-import com.cashfree.subscription.coresdk.models.CFSubscriptionPayment
-import com.cashfree.subscription.coresdk.models.CFSubscriptionResponse
-import com.cashfree.subscription.coresdk.services.CFSubscriptionPaymentService
+//import com.cashfree.subscription.coresdk.channel.CFCheckoutResponseCallback
+//import com.cashfree.subscription.coresdk.models.CFErrorResponse
+//import com.cashfree.subscription.coresdk.models.CFSubscriptionPayment
+//import com.cashfree.subscription.coresdk.models.CFSubscriptionResponse
+//import com.cashfree.subscription.coresdk.services.CFSubscriptionPaymentService
 import com.live.hrgroup_onlinematkaapp.Payment.EasyUPIPayment1
 import kotlinx.coroutines.launch
 
@@ -21,7 +21,7 @@ class AddFundViewModal(private val context: Context):ViewModel() {
     var amount:String?=null
 
 
-    val checkoutObject = CFSubscriptionPayment("paymentLink")
+//    val checkoutObject = CFSubscriptionPayment("paymentLink")
 
     fun clickAdd(view: View){
 
@@ -85,24 +85,24 @@ class AddFundViewModal(private val context: Context):ViewModel() {
 //        }
     }
 
-    private fun openWebPaymentFlow(url: String) {
-        CFSubscriptionPaymentService.doPayment(context, CFSubscriptionPayment("https://cfre.in/gjxrigv"))
-    }
-
-    private fun addPaymentCallback() {
-        CFSubscriptionPaymentService.setCheckoutCallback(object : CFCheckoutResponseCallback
-            {
-
-            override fun onPaymentCancelled(error: CFErrorResponse) {
-                TODO("Not yet implemented")
-            }
-
-            override fun onPaymentVerify(response: CFSubscriptionResponse) {
-                TODO("Not yet implemented")
-            }
-
-        })
-    }
+//    private fun openWebPaymentFlow(url: String) {
+//        CFSubscriptionPaymentService.doPayment(context, CFSubscriptionPayment("https://cfre.in/gjxrigv"))
+//    }
+//
+//    private fun addPaymentCallback() {
+//        CFSubscriptionPaymentService.setCheckoutCallback(object : CFCheckoutResponseCallback
+//            {
+//
+//            override fun onPaymentCancelled(error: CFErrorResponse) {
+//                TODO("Not yet implemented")
+//            }
+//
+//            override fun onPaymentVerify(response: CFSubscriptionResponse) {
+//                TODO("Not yet implemented")
+//            }
+//
+//        })
+//    }
 
     private fun showToast(context: Context,message: String) {
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
