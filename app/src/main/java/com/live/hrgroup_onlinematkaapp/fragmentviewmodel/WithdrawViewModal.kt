@@ -63,15 +63,15 @@ class WithdrawViewModal:ViewModel() {
     fun populateSpinner(user_id: Int,context: Context){
         setSpinner(user_id,
                    onResponse = { result ->
-                       val accTypeArray = result.map {
-                           when (it.acc_type.toUpperCase()) {
-                               "BANK ACCOUNT" -> "${it.acc_type} - ${it.bank_acc_no}"
-                               "UPI" -> "${it.acc_type} - ${it.upi_no}"
-                               else -> "Unknown Account Type"
-                           }
-                       }.toTypedArray()
-                       val adapter = ArrayAdapter(context, R.layout.simple_spinner_dropdown_item, accTypeArray)
-                        spinnerAdapter.postValue(adapter)
+//                       val accTypeArray = result.map {
+//                           when (it.acc_type.toUpperCase()) {
+//                               "BANK ACCOUNT" -> "${it.acc_type} - ${it.bank_acc_no}"
+//                               "UPI" -> "${it.acc_type} - ${it.upi_no}"
+//                               else -> "Unknown Account Type"
+//                           }
+//                       }.toTypedArray()
+//                       val adapter = ArrayAdapter(context, R.layout.simple_spinner_dropdown_item, accTypeArray)
+//                        spinnerAdapter.postValue(adapter)
                    },
                    onError = {errorMessage->
                        Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show()

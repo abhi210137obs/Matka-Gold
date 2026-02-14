@@ -31,42 +31,43 @@ class LoginViewModel:ViewModel() {
     }
 
     fun onLogin(view: View){
-
-        viewModelScope.launch {
-
-            val call = retrofitClass.apiService().loginUser(lphone, lpassword)
-            call.enqueue(object : Callback<Responslogin> {
-                override fun onResponse(call: Call<Responslogin>, response: Response<Responslogin>) {
-                    if (response.isSuccessful) {
-                        ProgressBarUtils.hideProgressBar()
-                        val data: Responslogin? = response.body()
-                        if (data?.data != null) {
-
-                            val sp = view.context.getSharedPreferences("MySharedPref", AppCompatActivity.MODE_PRIVATE).edit()
-                            sp.putInt("id", data.data.id)
-                            sp.putString("username", data.data.contact)
-                            sp.putBoolean("onlineStatus", true)
-                            sp.apply()
-                            Toast.makeText(view.context, "LOG IN", Toast.LENGTH_SHORT).show()
-
-                            val intent = Intent(view.context, HomeScreen::class.java)
-                            startActivity(view.context,intent,null)
-//                            view.context.finish()
-                        } else {
-                            // Handle null response body or null data
-                            ProgressBarUtils.hideProgressBar()
-                            Toast.makeText(view.context, "Login failed Wrong password ", Toast.LENGTH_SHORT).show()
-                        }
-                    } else {
-                        ProgressBarUtils.hideProgressBar()
-                        Toast.makeText(view.context, "Something went wrong", Toast.LENGTH_SHORT).show()
-                    }
-                }
-                override fun onFailure(call: Call<Responslogin>, t: Throwable) {
-                    Toast.makeText(view.context, "failed", Toast.LENGTH_SHORT).show()
-                }
-            })
-        }
+        val intent = Intent(view.context, HomeScreen::class.java)
+        startActivity(view.context,intent,null)
+//        viewModelScope.launch {
+//
+//            val call = retrofitClass.apiService().loginUser(lphone, lpassword)
+//            call.enqueue(object : Callback<Responslogin> {
+//                override fun onResponse(call: Call<Responslogin>, response: Response<Responslogin>) {
+//                    if (response.isSuccessful) {
+//                        ProgressBarUtils.hideProgressBar()
+//                        val data: Responslogin? = response.body()
+//                        if (data?.data != null) {
+//
+//                            val sp = view.context.getSharedPreferences("MySharedPref", AppCompatActivity.MODE_PRIVATE).edit()
+//                            sp.putInt("id", data.data.id)
+//                            sp.putString("username", data.data.contact)
+//                            sp.putBoolean("onlineStatus", true)
+//                            sp.apply()
+//                            Toast.makeText(view.context, "LOG IN", Toast.LENGTH_SHORT).show()
+//
+//                            val intent = Intent(view.context, HomeScreen::class.java)
+//                            startActivity(view.context,intent,null)
+////                            view.context.finish()
+//                        } else {
+//                            // Handle null response body or null data
+//                            ProgressBarUtils.hideProgressBar()
+//                            Toast.makeText(view.context, "Login failed Wrong password ", Toast.LENGTH_SHORT).show()
+//                        }
+//                    } else {
+//                        ProgressBarUtils.hideProgressBar()
+//                        Toast.makeText(view.context, "Something went wrong", Toast.LENGTH_SHORT).show()
+//                    }
+//                }
+//                override fun onFailure(call: Call<Responslogin>, t: Throwable) {
+//                    Toast.makeText(view.context, "failed", Toast.LENGTH_SHORT).show()
+//                }
+//            })
+//        }
     }
     fun onRegister(view:View){
         val intent=Intent(view.context,RegisterScreen::class.java)
